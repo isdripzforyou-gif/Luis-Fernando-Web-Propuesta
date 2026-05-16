@@ -1,0 +1,429 @@
+/* ================================================================
+   LF STUDIO — Estilos globales
+   Variables, reset, utilidades y animaciones base.
+   ================================================================
+
+   Índice:
+   1.  Variables y tokens de diseño
+   2.  Reset base
+   3.  Utilidades globales
+   4.  Animaciones de scroll (reveal / fade-up)
+   15. Accesibilidad
+
+   Para estilos de secciones → sections.css
+   Para media queries       → responsive.css
+
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. VARIABLES Y TOKENS DE DISEÑO
+   Sistema de diseño centralizado — modificar aquí afecta todo.
+---------------------------------------------------------------- */
+
+:root {
+
+    /* ---- Colores -------------------------------------------- */
+
+    --color-black:      #0a0a0a;     /* Negro casi puro — textos principales */
+    --color-dark:       #1a1a1a;     /* Fondo oscuro — navbar, menú móvil */
+    --color-dark-alt:   #111111;     /* Fondo muy oscuro — footer */
+    --color-gray-700:   #404040;
+    --color-gray-600:   #6b6b6b;     /* Textos secundarios */
+    --color-gray-400:   #9ca3af;
+    --color-gray-300:   #d1d1d1;     /* Bordes sutiles */
+    --color-gray-100:   #f4f4f2;     /* Fondo alterno neutro */
+    --color-white:      #ffffff;
+    --color-accent:     #E5C000;     /* Amarillo corporativo — acento principal */
+    --color-accent-dk:  #B89900;     /* Amarillo oscuro — hover del acento */
+
+    /* Canales RGB — para rgba() con opacidad variable
+       Uso: rgba(var(--rgb-black), 0.75)                        */
+    --rgb-black:  10, 10, 10;        /* Equivale a --color-black */
+    --rgb-white:  255, 255, 255;     /* Equivale a --color-white */
+    --rgb-shadow: 0, 0, 0;           /* Negro puro para sombras */
+
+
+    /* ---- Tipografía ----------------------------------------- */
+
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+
+    /* Escala funcional (base 16px) */
+    --fs-2xs:  0.625rem;   /*  10px */
+    --fs-xs:   0.75rem;    /*  12px */
+    --fs-sm:   0.875rem;   /*  14px */
+    --fs-base: 1rem;       /*  16px */
+    --fs-lg:   1.125rem;   /*  18px */
+    --fs-xl:   1.25rem;    /*  20px */
+    --fs-2xl:  1.5rem;     /*  24px */
+    --fs-3xl:  2rem;       /*  32px */
+    --fs-4xl:  2.5rem;     /*  40px */
+    --fs-5xl:  3.5rem;     /*  56px */
+    --fs-6xl:  5rem;       /*  80px */
+
+    /* Escala semántica — tamaños por nivel de jerarquía */
+    --text-display:    clamp(2.6rem, 6.5vw, 5.5rem);           /* Hero h1 */
+    --text-h1:         clamp(2rem, 3.8vw, var(--fs-5xl));      /* CTA principal */
+    --text-h2:         clamp(2rem, 3.5vw, var(--fs-4xl));      /* Títulos de sección */
+    --text-h2-mission: clamp(1.8rem, 3vw, var(--fs-4xl));      /* Variante misión */
+    --text-h3:         var(--fs-2xl);                            /* Cards, artículos */
+    --text-h4:         var(--fs-xl);                             /* Sub-headings */
+    --text-counter:    clamp(2.8rem, 4.5vw, var(--fs-5xl));    /* Contadores animados */
+    --text-quote:      clamp(1.5rem, 3.2vw, 3rem);             /* Banner cita */
+    --text-body:       var(--fs-base);                           /* Cuerpo de texto */
+    --text-small:      var(--fs-sm);                             /* Captions, extractos */
+    --text-caption:    var(--fs-xs);                             /* Labels, tags */
+    --text-micro:      var(--fs-2xs);                            /* Micro-labels */
+
+
+    /* ---- Espaciado (base 8px) ------------------------------- */
+
+    --sp-1:  0.25rem;   /*  4px  */
+    --sp-2:  0.5rem;    /*  8px  — unidad base */
+    --sp-3:  0.75rem;   /* 12px  */
+    --sp-4:  1rem;      /* 16px  = 2× base */
+    --sp-5:  1.25rem;   /* 20px  */
+    --sp-6:  1.5rem;    /* 24px  = 3× base */
+    --sp-8:  2rem;      /* 32px  = 4× base */
+    --sp-10: 2.5rem;    /* 40px  = 5× base */
+    --sp-12: 3rem;      /* 48px  = 6× base */
+    --sp-16: 4rem;      /* 64px  = 8× base */
+    --sp-20: 5rem;      /* 80px  = 10× base */
+    --sp-24: 6rem;      /* 96px  = 12× base */
+    --sp-32: 8rem;      /* 128px = 16× base */
+
+
+    /* ---- Layout -------------------------------------------- */
+
+    --max-width:        1440px;
+    --nav-height:       72px;
+    --footer-brand-col: 280px;   /* Ancho de la columna de marca en el footer */
+
+
+    /* ---- Dimensiones de componentes ----------------------- */
+
+    --hero-min-height:         680px;
+    --scroll-line-height:       52px;
+    --mission-image-height:    560px;
+    --mission-accent-size:     180px;
+    --mission-accent-offset:   -20px;
+    --insight-image-height:    260px;
+    --insight-image-height-lg: 350px;   /* Card featured */
+    --quote-banner-height:      62vh;
+    --quote-banner-min-height: 380px;
+
+
+    /* ---- Transiciones -------------------------------------- */
+
+    --t-fast:   150ms ease;
+    --t-base:   300ms ease;
+    --t-slow:   600ms ease;
+    --t-spring: 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --t-img:    0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Zoom de imágenes en hover */
+
+
+    /* ---- Sombras ------------------------------------------ */
+
+    --shadow-sm:  0 2px 8px   rgba(var(--rgb-shadow), 0.08);
+    --shadow-md:  0 8px 30px  rgba(var(--rgb-shadow), 0.12);
+    --shadow-lg:  0 20px 60px rgba(var(--rgb-shadow), 0.18);
+    --shadow-nav: 0 4px 40px  rgba(var(--rgb-shadow), 0.35);  /* Navbar al hacer scroll */
+}
+
+
+/*
+ * BREAKPOINTS — referencia de media queries
+ * CSS no permite var() dentro de @media; usar los valores directamente.
+ *
+ * Desktop:  > 1024px   (max-width: --max-width = 1440px)
+ * Tablet:   ≤ 1024px
+ * Móvil:    ≤  768px
+ * Pequeño:  ≤  480px
+ */
+
+
+/* ----------------------------------------------------------------
+   2. RESET BASE
+   Normalización mínima y sensata para todos los navegadores.
+---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family:              var(--font-body);
+    color:                    var(--color-black);
+    background-color:         var(--color-white);
+    line-height:              1.6;
+    overflow-x:               hidden;
+    -webkit-font-smoothing:   antialiased;
+    -moz-osx-font-smoothing:  grayscale;
+}
+
+img,
+video {
+    display:   block;
+    max-width: 100%;
+    height:    auto;
+}
+
+a {
+    text-decoration: none;
+    color:           inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button {
+    cursor:      pointer;
+    border:      none;
+    background:  none;
+    font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family:    var(--font-display);
+    font-weight:    700;
+    line-height:    1.1;
+    letter-spacing: -0.02em;
+}
+
+/* Clase de accesibilidad: visible solo para lectores de pantalla */
+.sr-only {
+    position:   absolute;
+    width:      1px;
+    height:     1px;
+    padding:    0;
+    margin:     -1px;
+    overflow:   hidden;
+    clip:       rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border:     0;
+}
+
+
+/* ----------------------------------------------------------------
+   3. UTILIDADES GLOBALES
+   Clases reutilizables en todo el sitio.
+---------------------------------------------------------------- */
+
+/* Contenedor centrado con ancho máximo */
+.container {
+    width:      100%;
+    max-width:  var(--max-width);
+    margin:     0 auto;
+    padding:    0 var(--sp-8);
+}
+
+/* Padding vertical estándar para secciones */
+.section-padding {
+    padding: var(--sp-24) 0;
+}
+
+/* Etiqueta de sección (texto pequeño en mayúsculas dorado) */
+.section-label {
+    display:        block;
+    font-family:    var(--font-display);
+    font-size:      var(--text-caption);
+    font-weight:    600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color:          var(--color-accent);
+    margin-bottom:  var(--sp-3);
+}
+
+/* Título principal de cada sección */
+.section-title {
+    font-size:   var(--text-h2);
+    line-height: 1.1;
+    color:       var(--color-black);
+}
+
+/* Encabezado de sección: label + título + link opcional */
+.section-header {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--sp-3);
+    margin-bottom:  var(--sp-16);
+    max-width:      800px;
+}
+
+/* Link "Ver todos" debajo del título */
+.section-link {
+    display:        inline-block;
+    font-family:    var(--font-display);
+    font-size:      var(--text-small);
+    font-weight:    600;
+    color:          var(--color-black);
+    border-bottom:  1px solid currentColor;
+    padding-bottom: 2px;
+    width:          fit-content;
+    margin-top:     var(--sp-2);
+    transition:     color var(--t-base);
+}
+
+.section-link:hover {
+    color: var(--color-accent);
+}
+
+
+/* --- Botones --------------------------------------------------- */
+
+.btn {
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             var(--sp-2);
+    padding:         var(--sp-4) var(--sp-8);
+    font-family:     var(--font-display);
+    font-size:       var(--text-caption);
+    font-weight:     700;
+    letter-spacing:  0.1em;
+    text-transform:  uppercase;
+    border:          2px solid transparent;
+    cursor:          pointer;
+    transition:      background-color var(--t-base),
+                     color            var(--t-base),
+                     border-color     var(--t-base),
+                     transform        var(--t-base),
+                     box-shadow       var(--t-base);
+}
+
+/* Micro-elevación en hover — aplica a todas las variantes */
+.btn:hover {
+    transform:  translateY(-2px);
+    box-shadow: 0 8px 24px rgba(var(--rgb-shadow), 0.12);
+}
+
+/* Feedback de presión */
+.btn:active {
+    transform:           translateY(0);
+    box-shadow:          none;
+    transition-duration: 80ms;
+}
+
+/* Blanco sólido — sobre fondos oscuros (hero) */
+.btn-primary {
+    background-color: var(--color-white);
+    color:            var(--color-black);
+    border-color:     var(--color-white);
+}
+.btn-primary:hover {
+    background-color: transparent;
+    color:            var(--color-white);
+}
+
+/* Contorno blanco translúcido — sobre fondos oscuros */
+.btn-ghost {
+    background-color: transparent;
+    color:            var(--color-white);
+    border-color:     rgba(var(--rgb-white), 0.5);
+}
+.btn-ghost:hover {
+    border-color:     var(--color-white);
+    background-color: rgba(var(--rgb-white), 0.08);
+}
+
+/* Negro sólido — sobre fondos claros */
+.btn-dark {
+    background-color: var(--color-black);
+    color:            var(--color-white);
+    border-color:     var(--color-black);
+}
+.btn-dark:hover {
+    background-color: transparent;
+    color:            var(--color-black);
+}
+
+/* Variante grande */
+.btn-lg {
+    padding:   var(--sp-5) var(--sp-10);
+    font-size: var(--text-small);
+}
+
+
+/* ----------------------------------------------------------------
+   4. ANIMACIONES DE SCROLL
+   reveal: para la mayoría de elementos al entrar en viewport.
+   fade-up: para elementos del hero (se activan con JS al cargar).
+   La clase .visible se agrega con IntersectionObserver en main.js.
+---------------------------------------------------------------- */
+
+.reveal,
+.fade-up {
+    opacity:    0;
+    transform:  translateY(20px);
+    transition: opacity   0.5s ease-out,
+                transform  0.5s ease-out;
+}
+
+/*
+ * El stagger dinámico se inyecta vía JS (--reveal-delay por elemento).
+ * Solo afecta a .reveal; .fade-up usa setTimeout escalonado en initHeroFadeUp.
+ */
+.reveal {
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.visible,
+.fade-up.visible {
+    opacity:   1;
+    transform: translateY(0);
+}
+
+
+/* ----------------------------------------------------------------
+   15. ACCESIBILIDAD
+   Focus visible para navegación por teclado.
+---------------------------------------------------------------- */
+
+:focus-visible {
+    outline:        2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Reducir movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Desactivar animaciones y transiciones globalmente */
+    *,
+    *::before,
+    *::after {
+        animation-duration:        0.01ms !important;
+        animation-iteration-count: 1      !important;
+        transition-duration:       0.01ms !important;
+        transition-delay:          0ms    !important;
+    }
+
+    /*
+     * Mostrar elementos de entrada directamente (sin opacity/transform).
+     * El JS también agrega .visible de inmediato cuando detecta
+     * prefers-reduced-motion, pero este CSS garantiza visibilidad
+     * aunque el JS no haya corrido aún.
+     */
+    .reveal,
+    .fade-up {
+        opacity:   1;
+        transform: none;
+    }
+
+    /* Detener la animación del indicador de scroll */
+    .scroll-line {
+        animation: none;
+    }
+}

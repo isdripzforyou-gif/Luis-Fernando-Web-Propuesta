@@ -1,0 +1,20 @@
+# Materiales de referencia y tooling interno (no son parte del sitio web)
+SKILLS/
+AGENTES/
+CLAUDE.md
+
+# Claude memory
+memory/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.code-workspace
+
+# Logs
+*.log
